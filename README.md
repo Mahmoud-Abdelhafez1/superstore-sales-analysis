@@ -1,198 +1,92 @@
-# Superstore Sales Analysis
+# Superstore Sales Analysis (Python EDA)
 
-This project is a practical data analysis project using the **Sample Superstore 2019** dataset.
+![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+![Pandas](https://img.shields.io/badge/Pandas-EDA%20%26%20Cleaning-150458.svg)
+![Matplotlib](https://img.shields.io/badge/Matplotlib%20%26%20Seaborn-Visualizations-orange.svg)
 
-The main goal of the project is to explore sales and profit data, prepare the dataset, and identify useful business insights using Python.
+**Case Study:** [View Interactive Case Study on Portfolio](https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/projects/superstore-python-eda.html)
 
-## About the Project
+---
 
-I worked with the Superstore dataset to analyze different aspects of the business, including:
+## 1. Project Overview
+Exploratory data analysis (EDA) of the **Sample Superstore 2019** retail dataset (`9,994` line items across `5,009` orders) using Python, Pandas, NumPy, Matplotlib, and Seaborn. The notebook audits data quality, engineers time and shipping features, reviews numerical outliers using IQR, and summarizes commercial KPIs across categories, sub-categories, regions, and discount tiers.
 
-* Sales and profit performance
-* Product categories and sub-categories
-* Yearly and monthly sales trends
-* Discounts and their relationship with profit
-* Shipping time
-* Sales and profit distributions
-* Correlations between numerical variables
-* Regional sales performance
+## 2. Business Problem
+High top-line retail revenue can conceal unprofitable product lines and margin-eroding discount levels. Stakeholders needed a structured analysis explaining which product categories, regions, and discount practices drive or weaken net profitability.
 
-The project focuses on applying data analysis concepts to a realistic business dataset and turning the data into meaningful insights.
+## 3. Dataset Description
+- **Source File:** `data/Sample - Superstore 2019.xls` (`9,994` rows &times; `21` columns)
+- **Key Fields:** `Order ID`, `Order Date`, `Ship Date`, `Ship Mode`, `Segment`, `City`, `State`, `Region`, `Category`, `Sub-Category`, `Sales`, `Quantity`, `Discount`, `Profit`.
 
-## Tools & Technologies
+## 4. Tools & Technologies
+- **Python:** `pandas`, `numpy`, `xlrd`
+- **Visualization:** `matplotlib`, `seaborn`
+- **Environment:** Jupyter Notebook
 
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* Jupyter Notebook
+## 5. Data Cleaning & Preparation
+- Verified zero duplicate rows and converted `Order Date` and `Ship Date` to proper datetime types.
+- Investigated the `11` missing `Postal Code` values (concentrated in Burlington, Vermont).
+- Engineered analytical features: `Year`, `Month`, `Month Name`, `Day Name`, `Shipping Days`, `Profit Margin %`, `Sales per Item`, and `Sales Performance` tiers (`Low`, `Medium`, `High`).
+- Audited numerical outliers with the **IQR method**, retaining valid high-value transactions so enterprise orders were not artificially dropped.
 
-## Dataset
+## 6. Key Performance Indicators
 
-The project uses the **Sample Superstore 2019** dataset.
+| KPI | Verified Value |
+| --- | ---: |
+| Total Sales | `$2,297,200.86` |
+| Total Profit | `$286,397.02` |
+| Profit Margin | `12.47%` |
+| Total Orders | `5,009` |
+| Average Discount | `15.62%` (`~16%`) |
+| Top Category | `Technology` |
 
-The dataset contains information about orders, customers, products, sales, discounts, profit, shipping dates, regions, and other business-related attributes.
+## 7. Key Findings
+- **Technology Leads Performance:** Technology generates `$836,154` (`~36.4%` of sales) and `$145,455` in profit, whereas Furniture yields `$742,000` in sales with only `$18,451` in profit (`3.88%` average line margin).
+- **High Sales vs. Profit Divergence:** `Copiers` deliver the highest sub-category profit (`+$55,617.82`), while `Tables` (`-$17,725.48`), `Bookcases` (`-$3,472.56`), and `Supplies` (`-$1,189.10`) operate at a net loss.
+- **Discount Erosion:** `Discount` correlates negatively with `Profit` (`r = -0.22`); average order-line profit turns negative at `30%+` discounts (reaching `-$310.70` average loss at `50%` discount).
+- **Regional & Annual Growth:** The **West** region drives the largest share of sales (`~31.6%`), and annual performance improved steadily to peak in **2019** (`$733,215` sales, `$93,439` profit).
 
-It contains **9,994 records and 21 columns**.
+## 8. Business Recommendations
+- Audit pricing, freight costs, and promotional discounts on **Tables** and **Bookcases** to stop Furniture margin leakage.
+- Cap aggressive promotional discounting above `20%`, where average transaction profitability turns negative.
+- Focus Q4 inventory and marketing investment on high-margin Technology lines such as **Copiers** and **Phones**.
 
-## Data Preparation
+## 9. Dashboard Preview
 
-Before starting the analysis, I performed several data preparation steps, including:
-
-* Checking the dataset structure
-* Checking and handling missing values
-* Converting date columns to the correct format
-* Checking data types
-* Checking for duplicate records
-* Creating new features from the order date
-* Calculating shipping days
-* Detecting outliers
-* Optimizing memory usage where possible
-
-Some additional features were created, such as:
-
-* Year
-* Month
-* Month Name
-* Day Name
-* Shipping Days
-* Sales Performance Category
-
-## Analysis
-
-The analysis focuses on several business questions, such as:
-
-* Which categories generate the highest sales?
-* Which categories generate the highest profit?
-* How do sales and profit change over time?
-* Which sub-categories perform better?
-* How does discount relate to profit?
-* How long does it usually take to ship an order?
-* Which regions contribute the most to sales?
-* What are the relationships between sales, profit, quantity, discount, and shipping days?
-
-## Key Performance Indicators
-
-Here are the main KPIs from the analysis:
-
-| KPI              |         Value |
-| ---------------- | ------------: |
-| Total Sales      | $2,297,200.86 |
-| Total Profit     |   $286,397.02 |
-| Profit Margin    |        12.47% |
-| Total Orders     |         5,009 |
-| Average Discount |           16% |
-| Top Category     |    Technology |
-
-These KPIs provide a quick overview of the overall business performance.
-
-## Key Insights
-
-Based on the analysis, several interesting patterns were identified:
-
-* **Technology is the strongest category**, contributing around 36.4% of total sales and generating the highest profit.
-
-* **The West region has the largest share of sales**, accounting for approximately 31.6% of total sales.
-
-* **Higher discounts are generally associated with lower profit**, with a negative correlation of about -0.22 between Discount and Profit.
-
-* **Business performance improved over time**, with 2019 recording the highest annual sales and profit in the dataset.
-
-* **High sales do not always mean high profit.** For example, Tables generated high sales but recorded a negative total profit, while Copiers achieved both strong sales and profit.
-
-## Visualizations
-### Dashboard Preview
-
-#### Dashboard 1
+### Category & Yearly Performance
 ![Dashboard 1](images/Dashbord1.png)
 
-#### Dashboard 2
+### Sub-Category Profitability & Shipping Margins
 ![Dashboard 2](images/Dashbord2.png)
 
-#### Dashboard 3
+### Monthly Trends, Correlations & Discount Impact
 ![Dashboard 3](images/Dashbord3.png)
 
-Several visualizations were created using **Matplotlib** and **Seaborn** to make the analysis easier to understand.
-
-The project includes visualizations such as:
-
-* Sales by Category
-* Profit by Category
-* Sales by Year
-* Profit by Year
-* Sales by Month
-* Profit by Month
-* Sales by Region
-* Sales by Sub-Category
-* Profit by Sub-Category
-* Profit Margin by Category
-* Sales and Profit Distributions
-* Average Profit by Shipping Days
-* Average Profit by Discount
-* Correlation Heatmap
-
-## Outliers
-
-Outliers were identified using the **IQR method**.
-
-I did not automatically remove all outliers because some of them represent real business transactions with unusually high sales or profit values.
-
-Instead, the outliers were reviewed as part of the analysis.
-
-## Project Structure
-
+## 10. Project Structure
 ```text
 superstore-sales-analysis/
-│
 ├── data/
 │   └── Sample - Superstore 2019.xls
-│
 ├── images/
-│   ├── Dashboard_1.png
-│   ├── Dashboard_2.png
-│   └── Dashboard_3.png
-│
-├── superstore_sales_analysis.ipynb
-├── README.md
-└── requirements.txt
+│   ├── Dashbord1.png
+│   ├── Dashbord2.png
+│   └── Dashbord3.png
+├── superstore_sales_analysis .ipynb
+├── requirements.txt
+└── README.md
 ```
 
-## How to Run
+## 11. How to Run
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Mahmoud-Abdelhafez1/superstore-sales-analysis.git
+   cd superstore-sales-analysis
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Open `superstore_sales_analysis .ipynb` in Jupyter Notebook or VS Code and run all cells from top to bottom.
 
-1. Clone or download this repository.
-2. Make sure Python is installed.
-3. Install the required libraries.
-4. Open the Jupyter Notebook.
-5. Run the cells from top to bottom.
-
-Install the required libraries with:
-
-```bash
-pip install pandas numpy matplotlib seaborn jupyter xlrd
-```
-
-## What I Learned
-
-Through this project, I practiced working with real-world data using Python.
-
-Some of the main concepts I applied were:
-
-* Data cleaning
-* Feature engineering
-* Exploratory Data Analysis (EDA)
-* Data visualization
-* Correlation analysis
-* Outlier detection
-* Basic OOP for data analysis
-* Exception handling
-* Memory optimization
-* Exporting analysis results
-
-## Author
-
-**Mahmoud Mohamed Abdel Hafez Mustafa**
-
-Data Analyst | Python | Pandas | SQL
-
-This project is part of my journey toward becoming a professional **Data Analyst**.
+## 12. Author
+**Mahmoud Mohamed Abdelhafez** — Aspiring Data Analyst ([Portfolio](https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/) · [LinkedIn](https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez))
